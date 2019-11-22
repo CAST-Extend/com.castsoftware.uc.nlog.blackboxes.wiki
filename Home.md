@@ -27,9 +27,23 @@ This extension provides a blackbox file defining logging methods as target for *
 When your .NET application uses NLog to write to log files.    
 
 How can one notice such a configuration is required ?
-When a NLog method is listed in the .Net analysis log :    
+When a NLog method is listed (or not) in the **.Net analysis log** in following 3 sections of log:    
+DOTNET.0057:Starting to look for external link entry points (dataflow mode) for Sql access     
+DOTNET.0057:Starting to look for external link entry points (dataflow mode) for Linq to Dataset access      
+Starting to look for devirtualization entry points (User Defined methods)     
 
-log extract TOBE
+No implementation found for method "[nlog.fwe.csproj]NLog.Logger.Info([mscorlib]System.String)" at ...     
+
+Note: Message 'No implementation found for method' meaning neither implementation **nor definition**, that is the external method is undefined, with consequnence in the searches...           
+
+And same for **Security Analyzer log**, with following same messages:     
+INFO  Method without neither implementation nor definition:    
+...    
+[nlog.fwe.csproj]NLog.Logger.Info([mscorlib]System.String)      
+[nlog.fwe.csproj]NLog.Logger.ErrorException([mscorlib]System.String,[mscorlib]System.Exception)      
+[nlog.fwe.csproj]NLog.Logger.Error([mscorlib]System.String,[mscorlib]System.Exception)     
+[nlog.fwe.csproj]NLog.Logger.Error([mscorlib]System.String)        
+[nlog.fwe.csproj]NLog.Logger.Warn([mscorlib]System.String)     
    
 
 List of supported libraries and classes (partial support) for the last release :    
