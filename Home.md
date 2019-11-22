@@ -36,7 +36,7 @@ List of supported libraries and classes (partial support) for the last release :
 
 | Library name             | namespace or class               | promoted in AIP since V. |
 | -------------------------|:-------------------------------- |:------------------------ |
-| NLog                     | methods of class NLog.ILogger    | not yet                  |
+| NLog                     | 6 x 47 methods of interface NLog.ILogger    | not yet       |
 
 
 <a name="AIPcompatibility"></a>
@@ -80,9 +80,8 @@ As for any analysis, the following checks must be performed in order to ensure c
 **SecurityAnalyzer.log**     
 1) Check that the custom blackbox named **`nlog_2.1.0`** (version will vary) has been loaded correctly as follow:              
 
-2018-11-27 23:27:46,500 INFO  CastIL.Application AddBlackbox Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.nlog.blackboxes.2.1.0\configuration\blackboxes\NET_nlog_NoLink_param.blackbox.xml
- 
-...    TO BE UPDATED     
+2019-11-22 15:57:59,545 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\8.3\blackboxes\CPO\NLog.parame-WIP-.blackbox.xml
+2019-11-22 15:57:59,548 [1] INFO  Validating nlog_2.2.0        
 
 
 2) Check that the search **Process flaw 16 of 20: Log Forging** has couple of entrypoints (the number of calls to logging target methods (info, warn, debug, fatal, verbose, ...). This is the number of flaw searches.     
@@ -116,9 +115,10 @@ none
 ## Release Notes
 
 ## Version 2.1.0 Release Notes
-* Initial publication, after several private tests
+*  Private version, unpublished     
 *  Defines 78 target methods for LogForging : Debug x13, Error x13, Fatal x13 Info x13, Trace x13, Warn x13.
 
-## Version 2.1.1 Release Notes
-* future release, based on feedback of previous ones
+## Version 2.2.0 Release Notes
+* Initial publication, after DataflowRunner 8.3.17 test : a little better (160 versus 156 entrypoints) than the blackboxing on-the-fly for CPO application     
+* Defines 6 x 47 = 282 target methods for LogForging, for interface ILogger    
 
